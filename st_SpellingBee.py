@@ -56,7 +56,7 @@ if __name__ == "__main__":
         if st.button('', icon="➕"):
             if st.session_state.current_index < len(words):
                 st.session_state.current_index = st.session_state.current_index + 1
-        selected_index = st.slider("Test word: ", 1, len(words)+1,
+        selected_index = st.slider("Test word: ", 1, len(words),
                                    value=st.session_state.current_index)
         st.session_state.current_index = selected_index
 
