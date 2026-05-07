@@ -33,6 +33,8 @@ def button_for_word(word_file: str, file_type, play=False):
         with open(word_file, 'rb') as f:
             st.audio(f.read(), autoplay=True)
 
+def reset_current_index():
+    st.session_state.current_index = 1
 
 if __name__ == "__main__":
     if 'current_index' not in st.session_state:
@@ -43,7 +45,7 @@ if __name__ == "__main__":
     col1, col2 = st.columns(2)
     with col1:
         word_lists = ['OneBee', 'TwoBee', 'ThreeBee']
-        selected_list = st.selectbox('Word List', word_lists)
+        selected_list = st.selectbox('Word List', word_lists, on_change=reset_current_index)
         with open(f'{selected_list}.txt', 'r') as f:
             words = f.readlines()
         words = [word.strip() for word in words]
@@ -54,7 +56,8 @@ if __name__ == "__main__":
         if st.button('', icon="➕"):
             if st.session_state.current_index < len(words):
                 st.session_state.current_index = st.session_state.current_index + 1
-        selected_index = st.slider("Test word: ", 1, len(words)+1, value=st.session_state.current_index)
+        selected_index = st.slider("Test word: ", 1, len(words)+1,
+                                   value=st.session_state.current_index)
         st.session_state.current_index = selected_index
 
     with col2:
