@@ -39,23 +39,24 @@ if __name__ == "__main__":
         st.session_state.current_index = 1
 
     st.title("Spelling Bee Tester")
-    word_lists = ['OneBee', 'TwoBee', 'ThreeBee']
-    selected_list = st.selectbox('Word List', word_lists)
-    with open(f'{selected_list}.txt', 'r') as f:
-        words = f.readlines()
-    words = [word.strip() for word in words]
 
     col1, col2 = st.columns(2)
     with col1:
+        word_lists = ['OneBee', 'TwoBee', 'ThreeBee']
+        selected_list = st.selectbox('Word List', word_lists)
+        with open(f'{selected_list}.txt', 'r') as f:
+            words = f.readlines()
+        words = [word.strip() for word in words]
+
         if st.button('', icon="➖"):
             if st.session_state.current_index > 1:
                 st.session_state.current_index = st.session_state.current_index - 1
-    with col2:
         if st.button('', icon="➕"):
             if st.session_state.current_index < len(words):
                 st.session_state.current_index = st.session_state.current_index + 1
+        selected_index = st.slider("Test word: ", 1, len(words)+1, value=st.session_state.current_index)
+        st.session_state.current_index = selected_index
 
-    selected_index = st.slider("Test word: ", 1, len(words)+1, value=st.session_state.current_index)
-    st.session_state.current_index = selected_index
-    word = words[selected_index-1]
-    display_test(word)
+    with col2:
+        word = words[selected_index-1]
+        display_test(word)
