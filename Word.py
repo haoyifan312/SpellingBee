@@ -67,7 +67,7 @@ def download_mw_word_pron(word):
 
 
 if __name__ == "__main__":
-    with open("ThreeBee.txt", "r") as f:
+    with open("word_list/ThreeBee.txt", "r") as f:
         lines = f.readlines()
     words = [line.strip() for line in lines]
     tbar = tqdm(words)

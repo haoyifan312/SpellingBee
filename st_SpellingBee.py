@@ -36,6 +36,26 @@ def button_for_word(word_file: str, file_type, play=False):
 def reset_current_index():
     st.session_state.current_index = 1
 
+
+def save_word(word, selected_list):
+    review_base = f'{selected_list}_review'
+    review_file = f'word_list/{review_base}.txt'
+    existing_list = []
+    try:
+        with open(review_file, 'r') as f:
+            existing_list = f.readlines()
+        existing_list = [word.strip() for word in existing_list]
+    except FileNotFoundError:
+        pass
+    if word not in existing_list:
+        existing_list.append(word)
+        st.toast(f'Added {word} to {review_base}')
+    else:
+        st.toast(f'{word} already exists in {review_base}')
+    with open(review_file, 'w') as f:
+        f.write('\n'.join(existing_list))
+
+
 if __name__ == "__main__":
     if 'current_index' not in st.session_state:
         st.session_state.current_index = 1
@@ -44,9 +64,11 @@ if __name__ == "__main__":
 
     col1, col2 = st.columns(2)
     with col1:
-        word_lists = ['OneBee', 'TwoBee', 'ThreeBee']
+        word_lists = []
+        for f in os.listdir('word_list'):
+            word_lists.append(f.split('.')[0])
         selected_list = st.selectbox('Word List', word_lists, on_change=reset_current_index)
-        with open(f'{selected_list}.txt', 'r') as f:
+        with open(f'word_list/{selected_list}.txt', 'r') as f:
             words = f.readlines()
         words = [word.strip() for word in words]
 
@@ -60,6 +82,12 @@ if __name__ == "__main__":
                                    value=st.session_state.current_index)
         st.session_state.current_index = selected_index
 
-    with col2:
         word = words[selected_index-1]
+
+        if not '_review' in selected_list:
+            if st.button("Save Word to Reivew"):
+                save_word(word, selected_list)
+
+
+    with col2:
         display_test(word)
